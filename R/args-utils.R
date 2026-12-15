@@ -10,6 +10,7 @@
 #' @param sample_name_converter Sample name converter function parameter
 #' @param parse_structure Parse structure parameter (optional, only for some functions)
 #' @param orgdb OrgDb parameter (optional, only for some functions)
+#' @param extra_glycan_types Additional glycan types supported by a reader.
 #'
 #' @noRd
 .validate_read_args <- function(
@@ -18,7 +19,8 @@
   glycan_type = "N",
   sample_name_converter = NULL,
   parse_structure = NULL,
-  orgdb = NULL
+  orgdb = NULL,
+  extra_glycan_types = NULL
 ) {
   if (!.is_http_url(sample_info)) {
     checkmate::assert(
@@ -38,7 +40,15 @@
   # Validate and match glycan_type
   checkmate::assert_choice(
     glycan_type,
-    c("N", "O-GalNAc", "O-GlcNAc", "O-Man", "O-Fuc", "O-Glc")
+    c(
+      "N",
+      "O-GalNAc",
+      "O-GlcNAc",
+      "O-Man",
+      "O-Fuc",
+      "O-Glc",
+      extra_glycan_types
+    )
   )
 
   # Validate sample_name_converter

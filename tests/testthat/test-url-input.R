@@ -38,6 +38,16 @@ test_that("HTTP results and sample information match their local files", {
     read_strucgp(file.path(root, workbook), parse_structure = FALSE)
   )
 
+  for (file in c("candy-crunch.csv", "candy-crunch.xlsx")) {
+    expect_equal(
+      read_candy_crunch(
+        paste0(url(file), "?source=a/b"),
+        parse_structure = FALSE
+      ),
+      read_candy_crunch(file.path(root, file), parse_structure = FALSE)
+    )
+  }
+
   files <- file.path("msfragger_result", c("H_1", "H_2", "H_3"), "psm.tsv")
   expect_equal(
     read_msfragger(paste0(url(files), "?source=a/b")),
