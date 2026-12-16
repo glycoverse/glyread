@@ -6,6 +6,8 @@
   : Read Byonic-Byologic result
 - [`read_byonic_pglycoquant()`](https://glycoverse.github.io/glyread/dev/reference/read_byonic_pglycoquant.md)
   : Read Byonic-pGlycoQuant result
+- [`read_candy_crunch()`](https://glycoverse.github.io/glyread/dev/reference/read_candy_crunch.md)
+  : Read CandyCrunch glycomics results
 - [`read_glycan_finder()`](https://glycoverse.github.io/glyread/dev/reference/read_glycan_finder.md)
   : Read GlycanFinder result
 - [`read_glyco_decipher()`](https://glycoverse.github.io/glyread/dev/reference/read_glyco_decipher.md)

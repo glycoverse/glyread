@@ -19,6 +19,8 @@ with these popular tools:
   [`read_byonic_byologic()`](https://glycoverse.github.io/glyread/dev/reference/read_byonic_byologic.md)
 - Byonic (quantification with pGlycoQuant):
   [`read_byonic_pglycoquant()`](https://glycoverse.github.io/glyread/dev/reference/read_byonic_pglycoquant.md)
+- CandyCrunch (single-run or batch glycomics results):
+  [`read_candy_crunch()`](https://glycoverse.github.io/glyread/dev/reference/read_candy_crunch.md)
 - Peaks GlycanFinder:
   [`read_glycan_finder()`](https://glycoverse.github.io/glyread/dev/reference/read_glycan_finder.md)
 - Glyco-Decipher:

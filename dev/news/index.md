@@ -3,6 +3,10 @@
 ## glyread (development version)
 
 - New
+  [`read_candy_crunch()`](https://glycoverse.github.io/glyread/dev/reference/read_candy_crunch.md)
+  imports CandyCrunch single-run predictions and batch feature tables
+  from CSV and XLSX files into a `GlycomicSE`. (#36)
+- New
   [`read_glyco_decipher_glypep_quant()`](https://glycoverse.github.io/glyread/dev/reference/read_glyco_decipher_glypep_quant.md)
   and
   [`read_pglyco3_glypep_quant()`](https://glycoverse.github.io/glyread/dev/reference/read_glyco_decipher_glypep_quant.md)
@@ -83,10 +87,9 @@
   [`glyexp::GlycomicSE`](https://glycoverse.github.io/glyexp/reference/GlycomicSE.html)
   or
   [`glyexp::GlycoproteomicSE`](https://glycoverse.github.io/glyexp/reference/GlycoproteomicSE.html)
-  objects; code using legacy
-  [`glyexp::experiment()`](https://glycoverse.github.io/glyexp/reference/experiment.html)
-  fields must migrate to `SummarizedExperiment` assays, `rowData`,
-  `colData`, and metadata. (#14)
+  objects; code using legacy `glyexp::experiment()` fields must migrate
+  to `SummarizedExperiment` assays, `rowData`, `colData`, and metadata.
+  (#14)
 
 ## glyread 0.11.0
 
