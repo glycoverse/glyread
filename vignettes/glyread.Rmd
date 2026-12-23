@@ -56,6 +56,24 @@ se <- read_pglyco3_pglycoquant("pglyco3_result.csv", sample_info = "samples.csv"
 
 That's it — your data is now ready for analysis in a `GlycoproteomicSE` object.
 
+## Inspect evidence for a CandyCrunch sample
+
+For a CandyCrunch batch, choose the combined CSV or XLSX feature table
+written by `--output`. The separate `--report` and `--mirage` workbooks
+have different layouts. To look up a sample's evidence, use its exact
+name from the export, including spaces and any `evidence_` prefix.
+
+```r
+se <- read_candy_crunch("batch.csv", glycan_type = "O")
+run <- colnames(se)[1]
+evidence <- SummarizedExperiment::rowData(se)[[paste0("evidence_", run)]]
+table(evidence, useNA = "ifany")
+```
+
+If you use `sample_name_converter`, supply the original run name in the
+lookup. For example, the evidence field for `evidence_QC 1` remains
+`evidence_evidence_QC 1` even if you rename the sample to `QC1`.
+
 ## What's next?
 
 Each `read_*()` function has its own quirks and options — file format variations, optional parameters, and output customizations. Check the function-specific documentation with `?read_pglyco3` (or whichever function matches your workflow) to fine-tune your data import.

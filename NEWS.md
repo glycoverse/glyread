@@ -1,5 +1,6 @@
 # glyread (development version)
 
+* `read_candy_crunch()` now preserves spaces and punctuation in batch evidence column names and correctly pairs samples whose names start with `evidence_`.
 * New `read_candy_crunch()` imports CandyCrunch single-run predictions and batch feature tables from CSV and XLSX files into a `GlycomicSE`. (#36)
 * New `read_glyco_decipher_glypep_quant()` and `read_pglyco3_glypep_quant()` import site-specific glycan and glycopeptide abundances from GlyPep-Quant CSV files. (#35)
 * `read_glyco_decipher()` now keeps one row per reported feature in `site.csv`, so records with different modifications are kept intactly. (#34)

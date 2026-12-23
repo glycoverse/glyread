@@ -111,10 +111,18 @@
 #' Create a GlycomicSE from reader output
 #'
 #' @inheritParams .new_glycoproteomic_se
+#' @param check_row_data_names Make row annotation column names syntactically
+#'   valid. Set to `FALSE` when these names encode original sample identifiers.
 #'
 #' @returns A [glyexp::GlycomicSE()] object.
 #' @noRd
-.new_glycomic_se <- function(expr_mat, sample_info, var_info, glycan_type) {
+.new_glycomic_se <- function(
+  expr_mat,
+  sample_info,
+  var_info,
+  glycan_type,
+  check_row_data_names = TRUE
+) {
   ids <- .prepare_se_ids(expr_mat, sample_info, var_info)
 
   .muffle_all_missing_assay_warning(
@@ -122,7 +130,9 @@
     glyexp::GlycomicSE(
       ids$expr_mat,
       colData = .as_se_data(ids$sample_info, "sample"),
-      rowData = .as_se_data(ids$var_info, "variable"),
+      rowData = .as_se_data(
+        ids$var_info, "variable", check_names = check_row_data_names
+      ),
       metadata = list(
         exp_type = "glycomics",
         glycan_type = glycan_type
@@ -202,13 +212,14 @@
 #'
 #' @param x A data frame.
 #' @param id_col The identifier column to move to row names.
+#' @param check_names Passed to `check.names` in `S4Vectors::DataFrame()`.
 #'
 #' @returns An [S4Vectors::DataFrame()] without the identifier column.
 #' @noRd
-.as_se_data <- function(x, id_col) {
+.as_se_data <- function(x, id_col, check_names = TRUE) {
   ids <- x[[id_col]]
   x[[id_col]] <- NULL
-  S4Vectors::DataFrame(x, row.names = ids)
+  S4Vectors::DataFrame(x, row.names = ids, check.names = check_names)
 }
 
 #' Standardize glycoproteomics variable identifiers

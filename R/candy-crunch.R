@@ -5,15 +5,30 @@
 #' or isomer group keeps its own row, even when predictions are identical.
 #'
 #' @details
-#' For several runs, use the combined output of `wrap_inference_batch`.
-#' Sample columns are paired with `evidence_<sample>` columns. Older tables
-#' containing only `top1_pred` and sample columns are also supported.
+#' Use the CSV or XLSX result table written by CandyCrunch's `--output`
+#' option or downloaded from the browser. The separate batch report
+#' (`--report`), its internal-standard measurements and the MIRAGE workbook
+#' (`--mirage`) are outside the scope of this reader.
+#'
+#' For several runs, use the combined feature table from `wrap_inference_batch`.
+#' Each sample is paired with its `evidence_<sample>` column by name. Evidence
+#' fields in `rowData` keep the original sample names, including spaces and
+#' punctuation, even when `sample_name_converter` renames the assay columns.
+#' For example, the sample `evidence_ctrl` has the field `evidence_evidence_ctrl`.
+#' Older tables containing only `top1_pred` and sample columns are also supported.
+#'
+#' Batch values are imported as exported. CandyCrunch 1.0.6 reports spectrum
+#' counts when all runs lack intensities. In a mixed batch it expresses counts
+#' as percentages for runs without intensities. Check the input runs before
+#' comparing these percentages with intensity-based relative abundances.
 #'
 #' For a single run, the reader uses `rel_abundance`, falling back to
 #' `abundance` or, with a warning, `num_spectra` when intensities are absent.
 #' The sample name comes from `condition_label` if present, otherwise from
 #' the result file name without its extension. Sample identifiers in
-#' `sample_info` must match the names after any conversion.
+#' `sample_info` must match the names after any conversion. For labels with
+#' leading zeros, prefer CSV because the browser's Excel export can convert
+#' `condition_label` to a number.
 #'
 #' The reader accepts dictionary, residue-name and letter forms of
 #' `composition`. In CandyCrunch shorthand, `A` denotes Neu5Ac and `S` denotes
@@ -41,6 +56,7 @@
 #'   "Neu5Ac(a2-3)Gal(b1-3)GalNAc,H1N1A1,84.8,78.7,ms2,ms1_only"
 #' ), fp)
 #' se <- read_candy_crunch(fp, glycan_type = "O-GalNAc")
+#' SummarizedExperiment::rowData(se)[[paste0("evidence_", colnames(se)[1])]]
 #' unlink(fp)
 #' @export
 read_candy_crunch <- function(
@@ -83,7 +99,10 @@ read_candy_crunch <- function(
   sample_info <- .process_sample_info(sample_info, samples)
   var_info <- .candy_crunch_annotations(result$annotations, parse_structure)
   rownames(abundance) <- var_info$variable
-  .new_glycomic_se(abundance, sample_info, var_info, glycan_type)
+  .new_glycomic_se(
+    abundance, sample_info, var_info, glycan_type,
+    check_row_data_names = FALSE
+  )
 }
 
 .read_candy_crunch_df <- function(fp, filename) {
@@ -127,9 +146,22 @@ read_candy_crunch <- function(
   df
 }
 
+.candy_crunch_evidence <- function(headers) {
+  evidence <- grep("^evidence_", headers, value = TRUE)
+  # A run named evidence_ctrl has evidence_evidence_ctrl as its partner.
+  # Resolve the longest prefixes first so a column can only fill one role.
+  nested <- grep("^evidence_evidence_", evidence, value = TRUE)
+  for (field in nested[order(nchar(nested), decreasing = TRUE)]) {
+    if (field %in% evidence) {
+      evidence <- setdiff(evidence, sub("^evidence_", "", field))
+    }
+  }
+  evidence
+}
+
 .tidy_candy_crunch <- function(df, filename) {
   headers <- names(df)
-  evidence <- grep("^evidence_", headers, value = TRUE)
+  evidence <- .candy_crunch_evidence(headers)
   measures <- intersect(c("rel_abundance", "abundance", "num_spectra"), headers)
   numeric_fields <- c(
     "m/z",

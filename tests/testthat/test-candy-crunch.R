@@ -162,3 +162,25 @@ test_that("sample information and converted names must match the runs", {
   )
   expect_error(read_candy_crunch(fp, parse_structure = NA))
 })
+
+test_that("prefixed runs stay distinct after evidence reordering and conversion", {
+  fp <- withr::local_tempfile(fileext = ".csv")
+  writeLines(c(
+    paste0(
+      "composition,evidence_QC 1,evidence_QC.1,",
+      "evidence_evidence_QC.1,evidence_evidence_QC 1"
+    ),
+    "H1N1,12,30,ms1_only,ms2",
+    "H1N2,,0,ms2,"
+  ), fp)
+  x <- read_candy_crunch(
+    fp,
+    sample_name_converter = \(s) sub("^evidence_", "", s),
+    sample_info = data.frame(sample = c("QC.1", "QC 1"))
+  )
+  expect_identical(colnames(x), c("QC.1", "QC 1"))
+  expect_equal(unname(.test_expr_mat(x)), matrix(c(30, 0, 12, NA), ncol = 2))
+  info <- SummarizedExperiment::rowData(x)
+  expect_identical(info[["evidence_evidence_QC 1"]], c("ms2", NA))
+  expect_identical(info[["evidence_evidence_QC.1"]], c("ms1_only", "ms2"))
+})

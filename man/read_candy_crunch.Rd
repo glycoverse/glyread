@@ -44,15 +44,30 @@ Import a single-run prediction table or a batch feature table from
 or isomer group keeps its own row, even when predictions are identical.
 }
 \details{
-For several runs, use the combined output of \code{wrap_inference_batch}.
-Sample columns are paired with \verb{evidence_<sample>} columns. Older tables
-containing only \code{top1_pred} and sample columns are also supported.
+Use the CSV or XLSX result table written by CandyCrunch's \code{--output}
+option or downloaded from the browser. The separate batch report
+(\code{--report}), its internal-standard measurements and the MIRAGE workbook
+(\code{--mirage}) are outside the scope of this reader.
+
+For several runs, use the combined feature table from \code{wrap_inference_batch}.
+Each sample is paired with its \verb{evidence_<sample>} column by name. Evidence
+fields in \code{rowData} keep the original sample names, including spaces and
+punctuation, even when \code{sample_name_converter} renames the assay columns.
+For example, the sample \code{evidence_ctrl} has the field \code{evidence_evidence_ctrl}.
+Older tables containing only \code{top1_pred} and sample columns are also supported.
+
+Batch values are imported as exported. CandyCrunch 1.0.6 reports spectrum
+counts when all runs lack intensities. In a mixed batch it expresses counts
+as percentages for runs without intensities. Check the input runs before
+comparing these percentages with intensity-based relative abundances.
 
 For a single run, the reader uses \code{rel_abundance}, falling back to
 \code{abundance} or, with a warning, \code{num_spectra} when intensities are absent.
 The sample name comes from \code{condition_label} if present, otherwise from
 the result file name without its extension. Sample identifiers in
-\code{sample_info} must match the names after any conversion.
+\code{sample_info} must match the names after any conversion. For labels with
+leading zeros, prefer CSV because the browser's Excel export can convert
+\code{condition_label} to a number.
 
 The reader accepts dictionary, residue-name and letter forms of
 \code{composition}. In CandyCrunch shorthand, \code{A} denotes Neu5Ac and \code{S} denotes
@@ -67,5 +82,6 @@ writeLines(c(
   "Neu5Ac(a2-3)Gal(b1-3)GalNAc,H1N1A1,84.8,78.7,ms2,ms1_only"
 ), fp)
 se <- read_candy_crunch(fp, glycan_type = "O-GalNAc")
+SummarizedExperiment::rowData(se)[[paste0("evidence_", colnames(se)[1])]]
 unlink(fp)
 }
