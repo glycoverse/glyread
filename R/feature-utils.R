@@ -54,24 +54,47 @@
   list(expr_mat = mat, var_info = variants)
 }
 
-# Each peak can have several protein mappings. Measure it once, then collect
-# the observed accession/site pairs across peaks and samples for each feature.
+# Link peaks through the exact accession/site mappings they share for this
+# modified glycopeptide. A peak mapped to A and B links peaks seen only as A
+# or only as B, while unrelated mappings stay in separate components.
+.peptide_mapping_sets <- function(rows, keys) {
+  if (!nrow(rows)) {
+    cli::cli_abort("No features remain for import.")
+  }
+  peak <- dplyr::group_indices(dplyr::group_by(rows, .data$sample, .data$peak))
+  loci <- c(keys, "protein", "protein_site", "site_annotations")
+  mapping <- dplyr::group_indices(dplyr::group_by(
+    rows,
+    dplyr::across(all_of(loci))
+  ))
+  edges <- cbind(peak, max(peak) + mapping)
+  graph <- igraph::graph_from_edgelist(edges, directed = FALSE)
+  igraph::components(graph)$membership[peak]
+}
+
+# Measure each peak once, then collect all observed accession/site pairs.
 .aligned_peptide_peaks <- function(rows, samples, keys) {
-  mapped <- rows |>
-    dplyr::arrange(.data$protein, .data$protein_site, .data$site_annotations) |>
-    dplyr::mutate(
-      accession = .data$protein,
-      protein = dplyr::first(.data$protein),
-      protein_site = dplyr::first(.data$protein_site),
-      .by = c("sample", "peak")
-    )
-  keys <- c(keys, "protein", "protein_site")
+  rows$mapping_set <- .peptide_mapping_sets(rows, keys)
+  keys <- c(keys, "mapping_set")
+  mapped <- dplyr::arrange(
+    rows,
+    .data$protein,
+    .data$protein_site,
+    .data$site_annotations
+  )
   annotations <- mapped |>
-    dplyr::select(all_of(keys), "accession", "site_annotations") |>
+    dplyr::select(
+      all_of(keys),
+      "protein",
+      "protein_site",
+      "site_annotations"
+    ) |>
     dplyr::distinct() |>
     dplyr::summarise(
-      protein_group = paste(.data$accession, collapse = ";"),
+      protein_group = paste(.data$protein, collapse = ";"),
       site_annotations = paste(.data$site_annotations, collapse = ";"),
+      protein = dplyr::first(.data$protein),
+      protein_site = dplyr::first(.data$protein_site),
       .by = all_of(keys)
     )
   peaks <- mapped |>
@@ -95,6 +118,7 @@
     values$value,
     samples
   )
-  out$var_info <- dplyr::left_join(out$var_info, annotations, by = keys)
+  out$var_info <- dplyr::left_join(out$var_info, annotations, by = keys) |>
+    dplyr::select(-"mapping_set")
   out
 }
