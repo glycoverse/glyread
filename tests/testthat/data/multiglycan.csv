@@ -1,0 +1,28 @@
+Program Version:1.7.0.0
+----------Parameters----------
+Raw Files:../../MCF7_pMeGlycan_75umC18_NCE10_4h_010417_18_old_more.raw
+Range:1~20000
+Glycan List:Default_Combination.csv
+Reduced Reducing End:True
+Permethylated:True
+Adduct:1.0073(H);
+Sia:NeuAc
+----------Peak Processing----------
+Isotope envelop tolerence:6PPM
+Mininum peak count for isotope envelope:3
+Single / Noise tolerence2
+----------Search Threshould----------
+Mass tolerance (PPM):5
+Min peak height:5%
+Only monoisotopic peak:True
+Must have protonated adduct:True
+----------Filter and export----------
+Max minute in front of LC apex  (a):5
+Max minute in back of LC apex  (b):5
+Merge different charge glycan:True
+Min length of LC Peak in minute (c):0
+Minimum abundance:0
+Start Time,End Time,Start Scan Num,End Scan Num,Peak Intensity,LC Peak Area,HexNac-Hex-deHex-NeuAc-NeuGc,Composition mono,GU
+39.23854,39.67206,6323,6428,1573977.8125,229869.4375,5-8-2-1-0,3629.8466796875,NaN
+15.00838,20.19123,1,1262,6253677.78125,796430.530090332,7-6-0-2-0,3724.89501953125,NaN
+20.27895,21.31826,1283,1535,1281585.53125,45096.6708984375,7-6-0-2-0,3724.89501953125,NaN

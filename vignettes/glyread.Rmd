@@ -38,6 +38,7 @@ Getting started is straightforward. First, pick the function that matches your i
 - GRable (selection workbooks): `read_grable()`
 - LaCyTools (targeted glycopeptide intensities): `read_lacytools()`
 - MSFragger-Glyco: `read_msfragger()`
+- MultiGlycan-ESI (merged LC peaks): `read_multiglycan()`
 - MetaMorpheus (O-Pair or N-glycopeptide search): `read_metamorpheus()`
 - pGlyco3 (built-in quantification): `read_pglyco3()`
 - pGlyco3 (quantification with GlyPep-Quant): `read_pglyco3_glypep_quant()`
