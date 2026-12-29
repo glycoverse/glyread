@@ -1,6 +1,6 @@
 # glyread (development version)
 
-* New `read_glycandia()` reads MS1 or MS2 heights from GlycanDIA Finder combined composition tables.
+* New `read_glycandia()` reads MS1 or MS2 heights from GlycanDIA Finder combined composition tables. (#38)
 * New `read_gprodia()` imports aligned GproDIA precursor intensities and glycoform assignments from TSV reports. (#37)
 * New `read_candy_crunch()` imports CandyCrunch single-run predictions and batch feature tables from CSV and XLSX files into a `GlycomicSE`. (#36)
 * New `read_glyco_decipher_glypep_quant()` and `read_pglyco3_glypep_quant()` import site-specific glycan and glycopeptide abundances from GlyPep-Quant CSV files. (#35)
