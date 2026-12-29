@@ -118,6 +118,8 @@ exp <- read_pglyco3_pglycoquant(
   : Read GlycoGenius abundance tables
 - [`read_glyconote()`](https://glycoverse.github.io/glyread/dev/reference/read_glyconote.md)
   : Read GlycoNote MS2 identification workbooks
+- [`read_glycresoft()`](https://glycoverse.github.io/glyread/dev/reference/read_glycresoft.md)
+  : Read GlycReSoft glycan or N-glycopeptide LC-MS results
 - [`read_glyhunter()`](https://glycoverse.github.io/glyread/dev/reference/read_glyhunter.md)
   : Read GlyHunter result
 - [`read_gpquest()`](https://glycoverse.github.io/glyread/dev/reference/read_gpquest.md)

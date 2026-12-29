@@ -25,6 +25,8 @@ with these popular tools:
   [`read_glycogenius()`](https://glycoverse.github.io/glyread/dev/reference/read_glycogenius.md)
 - GlycoNote (MS2 Library sheet):
   [`read_glyconote()`](https://glycoverse.github.io/glyread/dev/reference/read_glyconote.md)
+- GlycReSoft (glycan and N-glycopeptide chromatograms):
+  [`read_glycresoft()`](https://glycoverse.github.io/glyread/dev/reference/read_glycresoft.md)
 - Peaks GlycanFinder:
   [`read_glycan_finder()`](https://glycoverse.github.io/glyread/dev/reference/read_glycan_finder.md)
 - Glyco-Decipher:
