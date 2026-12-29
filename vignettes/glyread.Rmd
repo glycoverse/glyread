@@ -34,6 +34,7 @@ Getting started is straightforward. First, pick the function that matches your i
 - pGlyco3 (built-in quantification): `read_pglyco3()`
 - pGlyco3 (quantification with GlyPep-Quant): `read_pglyco3_glypep_quant()`
 - pGlyco3 (quantification with pGlycoQuant): `read_pglyco3_pglycoquant()`
+- Protein Prospector (glycopeptide report): `read_protein_prospector()`
 - StrucGP (no quantification): `read_strucgp()`
 
 Next, gather your two input files.
