@@ -43,6 +43,8 @@ with these popular tools:
   [`read_gpseeker()`](https://glycoverse.github.io/glyread/dev/reference/read_gpseeker.md)
 - GRable (selection workbooks):
   [`read_grable()`](https://glycoverse.github.io/glyread/dev/reference/read_grable.md)
+- LaCyTools (targeted glycopeptide intensities):
+  [`read_lacytools()`](https://glycoverse.github.io/glyread/dev/reference/read_lacytools.md)
 - MSFragger-Glyco:
   [`read_msfragger()`](https://glycoverse.github.io/glyread/dev/reference/read_msfragger.md)
 - MetaMorpheus (O-Pair or N-glycopeptide search):

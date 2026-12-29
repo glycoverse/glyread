@@ -11,6 +11,10 @@
   imports monoisotopic peak intensities from GRable selection workbooks
   and excludes ambiguous assignments. (#47)
 - New
+  [`read_lacytools()`](https://glycoverse.github.io/glyread/dev/reference/read_lacytools.md)
+  reads charge-specific glycopeptide intensities and optional target
+  mappings from LaCyTools summaries. (#49)
+- New
   [`read_glycandia()`](https://glycoverse.github.io/glyread/dev/reference/read_glycandia.md)
   reads MS1 or MS2 heights from GlycanDIA Finder combined composition
   tables. (#38)

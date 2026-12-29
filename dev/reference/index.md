@@ -31,6 +31,8 @@
   : Read GPSeeker N-glycopeptide search candidates
 - [`read_grable()`](https://glycoverse.github.io/glyread/dev/reference/read_grable.md)
   : Read GRable site-specific N-glycopeptide results
+- [`read_lacytools()`](https://glycoverse.github.io/glyread/dev/reference/read_lacytools.md)
+  : Read LaCyTools targeted glycopeptide summaries
 - [`read_massytools()`](https://glycoverse.github.io/glyread/dev/reference/read_massytools.md)
   : Read a MassyTools glycan area summary
 - [`read_metamorpheus()`](https://glycoverse.github.io/glyread/dev/reference/read_metamorpheus.md)
