@@ -116,6 +116,8 @@ exp <- read_pglyco3_pglycoquant(
   : Read GlyPep-Quant label-free quantification results
 - [`read_glycogenius()`](https://glycoverse.github.io/glyread/dev/reference/read_glycogenius.md)
   : Read GlycoGenius abundance tables
+- [`read_glyconote()`](https://glycoverse.github.io/glyread/dev/reference/read_glyconote.md)
+  : Read GlycoNote MS2 identification workbooks
 - [`read_glyhunter()`](https://glycoverse.github.io/glyread/dev/reference/read_glyhunter.md)
   : Read GlyHunter result
 - [`read_gprodia()`](https://glycoverse.github.io/glyread/dev/reference/read_gprodia.md)

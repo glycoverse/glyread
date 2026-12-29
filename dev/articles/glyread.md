@@ -23,6 +23,8 @@ with these popular tools:
   [`read_candy_crunch()`](https://glycoverse.github.io/glyread/dev/reference/read_candy_crunch.md)
 - GlycoGenius (abundance CSV or composition workbook):
   [`read_glycogenius()`](https://glycoverse.github.io/glyread/dev/reference/read_glycogenius.md)
+- GlycoNote (MS2 Library sheet):
+  [`read_glyconote()`](https://glycoverse.github.io/glyread/dev/reference/read_glyconote.md)
 - Peaks GlycanFinder:
   [`read_glycan_finder()`](https://glycoverse.github.io/glyread/dev/reference/read_glycan_finder.md)
 - Glyco-Decipher:

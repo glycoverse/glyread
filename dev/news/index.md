@@ -40,6 +40,10 @@
   [`read_glycogenius()`](https://glycoverse.github.io/glyread/dev/reference/read_glycogenius.md)
   imports peak or composition abundance CSVs and composition AUCs from
   GlycoGenius workbooks. (#40)
+- New
+  [`read_glyconote()`](https://glycoverse.github.io/glyread/dev/reference/read_glyconote.md)
+  imports total MS/MS intensities from GlycoNote identification
+  workbooks. (#46)
 - [`read_glyco_decipher()`](https://glycoverse.github.io/glyread/dev/reference/read_glyco_decipher.md)
   now keeps one row per reported feature in `site.csv`, so records with
   different modifications are kept intactly. (#34)
