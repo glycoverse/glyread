@@ -28,6 +28,7 @@ Getting started is straightforward. First, pick the function that matches your i
 - Glyco-Decipher: `read_glyco_decipher()`
 - Glyco-Decipher (quantification with GlyPep-Quant): `read_glyco_decipher_glypep_quant()`
 - GproDIA (aligned DIA reports): `read_gprodia()`
+- GlycanDIA Finder (combined composition table): `read_glycandia()`
 - MSFragger-Glyco: `read_msfragger()`
 - pGlyco3 (built-in quantification): `read_pglyco3()`
 - pGlyco3 (quantification with GlyPep-Quant): `read_pglyco3_glypep_quant()`
