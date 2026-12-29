@@ -8,7 +8,8 @@
 #' For glycan runs, unidentified chromatograms, ambiguous assignments
 #' and chromatograms used as mass shifts of other peaks are excluded.
 #' For glycopeptide runs, each `group_id` contributes at most once. Shared
-#' protein mappings are retained in `protein_group` and `protein_sites`.
+#' protein mappings across samples and peaks are combined in
+#' `protein_group` and `protein_sites`.
 #' The first accession and its site are used for `protein` and `protein_site`.
 #' Groups with conflicting passing glycopeptide assignments are omitted.
 #' A zero without a chromatographic start time denotes an identification
@@ -86,22 +87,30 @@ read_glycresoft <- function(
     x$sample <- rep(samples[i], nrow(x))
     x
   }) |>
-    dplyr::bind_rows() |>
-    dplyr::group_by(dplyr::across(-"signal")) |>
-    dplyr::summarise(
-      value = if (all(is.na(.data$signal))) {
-        NA_real_
-      } else {
-        sum(.data$signal, na.rm = TRUE)
-      },
-      .groups = "drop"
+    dplyr::bind_rows()
+  if (all(peptide)) {
+    out <- .aligned_peptide_peaks(
+      rows,
+      samples,
+      c("peptide", "modified_peptide", "peptide_site", "glycan_composition")
     )
-  out <- .aligned_features(
-    dplyr::select(rows, -"sample", -"value"),
-    rows$sample,
-    rows$value,
-    samples
-  )
+    out$var_info <- dplyr::rename(
+      out$var_info,
+      protein_sites = "site_annotations"
+    )
+  } else {
+    sums <- dplyr::summarise(
+      rows,
+      value = sum(.data$signal),
+      .by = c("glycan_composition", "sample")
+    )
+    out <- .aligned_features(
+      sums["glycan_composition"],
+      sums$sample,
+      sums$value,
+      samples
+    )
+  }
   vars <- out$var_info
   vars$glycan_composition <- glyrepr::as_glycan_composition(
     vars$glycan_composition
@@ -229,29 +238,16 @@ read_glycresoft <- function(
   signal <- df$total_signal
   signal[signal == 0 & is.na(df$start_time)] <- NA_real_
   comp <- .glycresoft_composition(sub("^[^{]+", "", df$glycopeptide))
-  data <- tibble::tibble(
-    id = df$group_id,
+  position <- as.integer(start) + site
+  tibble::tibble(
+    peak = df$group_id,
     peptide = peptide,
     modified_peptide = seq,
     peptide_site = site,
     protein = group,
-    protein_site = as.integer(start) + site,
+    protein_site = position,
+    site_annotations = as.character(position),
     glycan_composition = comp,
     signal = signal
-  ) |>
-    dplyr::distinct() |>
-    dplyr::arrange(.data$protein, .data$protein_site) |>
-    dplyr::group_by(dplyr::across(-c("protein", "protein_site"))) |>
-    dplyr::summarise(
-      protein_group = paste(.data$protein, collapse = ";"),
-      protein_sites = paste(.data$protein_site, collapse = ";"),
-      protein = dplyr::first(.data$protein),
-      protein_site = dplyr::first(.data$protein_site),
-      .groups = "drop"
-    )
-  if (anyDuplicated(data$id)) {
-    cli::cli_abort("Inconsistent GlycReSoft group signals.")
-  }
-  data$id <- NULL
-  data
+  )
 }

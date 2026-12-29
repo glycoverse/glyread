@@ -44,7 +44,8 @@ each composition or modified glycopeptide and protein mapping.
 For glycan runs, unidentified chromatograms, ambiguous assignments
 and chromatograms used as mass shifts of other peaks are excluded.
 For glycopeptide runs, each \code{group_id} contributes at most once. Shared
-protein mappings are retained in \code{protein_group} and \code{protein_sites}.
+protein mappings across samples and peaks are combined in
+\code{protein_group} and \code{protein_sites}.
 The first accession and its site are used for \code{protein} and \code{protein_site}.
 Groups with conflicting passing glycopeptide assignments are omitted.
 A zero without a chromatographic start time denotes an identification

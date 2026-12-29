@@ -50,10 +50,29 @@ test_that("GlycReSoft glycan exports skip unidentified chromatograms", {
 test_that("GlycReSoft validates ambiguous groups, sites and complete compositions", {
   df <- .read_glycresoft_df(test_path("data", "glycresoft-peptide.csv"))[3:4, ]
   df$total_signal[1] <- 1
-  expect_error(.glycresoft_peptides(df, .01), "signals")
+  path <- tempfile(fileext = ".csv")
+  readr::write_csv(df, path, na = "")
+  expect_error(read_glycresoft(path), "signals")
   df$peptide_end[1] <- "500"
   expect_error(.glycresoft_peptides(df, .01), "interval")
   expect_equal(.glycresoft_composition("{Fuc:1; Hex:6; Neu5Gc:1}"), "H6F1G1")
   expect_error(.glycresoft_composition("{Hex:1; Unknown:3}"), "composition")
   expect_error(.glycresoft_composition("{Hex:1; Hex:3}"), "composition")
+})
+
+test_that("GlycReSoft aligns a peptide even when a shared mapping is missing", {
+  source <- .read_glycresoft_df(test_path("data", "glycresoft-peptide.csv"))
+  shared <- source[3:4, ]
+  single <- source[3, ]
+  a <- tempfile(fileext = ".csv")
+  b <- tempfile(fileext = ".csv")
+  extra <- single
+  extra$group_id <- "99"
+  readr::write_csv(dplyr::bind_rows(shared, extra), a, na = "")
+  readr::write_csv(single, b, na = "")
+  x <- read_glycresoft(c(a = a, b = b))
+  expect_equal(dim(x), c(1L, 2L))
+  expect_equal(unname(.test_expr_mat(x)[1, ]), c(2, 1) * single$total_signal)
+  expect_equal(.test_var_info(x)$protein_group, "P02763;P19652")
+  expect_equal(.test_var_info(x)$protein_sites, "56;56")
 })
