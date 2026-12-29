@@ -29,5 +29,7 @@
   : Read pGlyco3 result
 - [`read_pglyco3_pglycoquant()`](https://glycoverse.github.io/glyread/dev/reference/read_pglyco3_pglycoquant.md)
   : Read pGlyco3-pGlycoQuant result
+- [`read_protein_prospector()`](https://glycoverse.github.io/glyread/dev/reference/read_protein_prospector.md)
+  : Read Protein Prospector glycopeptide search results
 - [`read_strucgp()`](https://glycoverse.github.io/glyread/dev/reference/read_strucgp.md)
   : Read the result from StrucGP

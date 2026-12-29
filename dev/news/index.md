@@ -7,6 +7,10 @@
   reads MS1 or MS2 heights from GlycanDIA Finder combined composition
   tables. (#38)
 - New
+  [`read_protein_prospector()`](https://glycoverse.github.io/glyread/dev/reference/read_protein_prospector.md)
+  imports glycopeptide matches and precursor intensities from Protein
+  Prospector reports. (#41)
+- New
   [`read_gprodia()`](https://glycoverse.github.io/glyread/dev/reference/read_gprodia.md)
   imports aligned GproDIA precursor intensities and glycoform
   assignments from TSV reports. (#37)
