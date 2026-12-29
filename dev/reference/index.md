@@ -23,6 +23,8 @@
   : Read GlyHunter result
 - [`read_gprodia()`](https://glycoverse.github.io/glyread/dev/reference/read_gprodia.md)
   : Read an aligned GproDIA report
+- [`read_gpseeker()`](https://glycoverse.github.io/glyread/dev/reference/read_gpseeker.md)
+  : Read GPSeeker N-glycopeptide search candidates
 - [`read_massytools()`](https://glycoverse.github.io/glyread/dev/reference/read_massytools.md)
   : Read a MassyTools glycan area summary
 - [`read_metamorpheus()`](https://glycoverse.github.io/glyread/dev/reference/read_metamorpheus.md)

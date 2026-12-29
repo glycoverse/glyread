@@ -35,6 +35,8 @@ with these popular tools:
   [`read_glycandia()`](https://glycoverse.github.io/glyread/dev/reference/read_glycandia.md)
 - MassyTools (targeted glycan areas):
   [`read_massytools()`](https://glycoverse.github.io/glyread/dev/reference/read_massytools.md)
+- GPSeeker (N-glycopeptide candidates):
+  [`read_gpseeker()`](https://glycoverse.github.io/glyread/dev/reference/read_gpseeker.md)
 - MSFragger-Glyco:
   [`read_msfragger()`](https://glycoverse.github.io/glyread/dev/reference/read_msfragger.md)
 - MetaMorpheus (O-Pair or N-glycopeptide search):
