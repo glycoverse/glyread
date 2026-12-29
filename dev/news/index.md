@@ -15,6 +15,10 @@
   imports aligned GproDIA precursor intensities and glycoform
   assignments from TSV reports. (#37)
 - New
+  [`read_massytools()`](https://glycoverse.github.io/glyread/dev/reference/read_massytools.md)
+  imports absolute glycan areas with or without background subtraction
+  from MassyTools summaries. (#42)
+- New
   [`read_candy_crunch()`](https://glycoverse.github.io/glyread/dev/reference/read_candy_crunch.md)
   imports CandyCrunch single-run predictions and batch feature tables
   from CSV and XLSX files into a `GlycomicSE`. (#36)
