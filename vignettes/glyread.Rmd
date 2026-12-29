@@ -25,6 +25,7 @@ Getting started is straightforward. First, pick the function that matches your i
 - Byonic (quantification with pGlycoQuant): `read_byonic_pglycoquant()`
 - CandyCrunch (single-run or batch glycomics results): `read_candy_crunch()`
 - GlycoGenius (abundance CSV or composition workbook): `read_glycogenius()`
+- GlycoNote (MS2 Library sheet): `read_glyconote()`
 - Peaks GlycanFinder: `read_glycan_finder()`
 - Glyco-Decipher: `read_glyco_decipher()`
 - Glyco-Decipher (quantification with GlyPep-Quant): `read_glyco_decipher_glypep_quant()`
