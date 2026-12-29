@@ -11,6 +11,10 @@
   imports CandyCrunch single-run predictions and batch feature tables
   from CSV and XLSX files into a `GlycomicSE`. (#36)
 - New
+  [`read_metamorpheus()`](https://glycoverse.github.io/glyread/dev/reference/read_metamorpheus.md)
+  imports N-glycopeptide and O-Pair identifications with site
+  localization from MetaMorpheus PSM tables. (#39)
+- New
   [`read_glyco_decipher_glypep_quant()`](https://glycoverse.github.io/glyread/dev/reference/read_glyco_decipher_glypep_quant.md)
   and
   [`read_pglyco3_glypep_quant()`](https://glycoverse.github.io/glyread/dev/reference/read_glyco_decipher_glypep_quant.md)

@@ -19,6 +19,8 @@
   : Read GlyHunter result
 - [`read_gprodia()`](https://glycoverse.github.io/glyread/dev/reference/read_gprodia.md)
   : Read an aligned GproDIA report
+- [`read_metamorpheus()`](https://glycoverse.github.io/glyread/dev/reference/read_metamorpheus.md)
+  : Read MetaMorpheus glycopeptide identifications
 - [`read_msfragger()`](https://glycoverse.github.io/glyread/dev/reference/read_msfragger.md)
   : Read MSFragger-Glyco result
 - [`read_pglyco3()`](https://glycoverse.github.io/glyread/dev/reference/read_pglyco3.md)

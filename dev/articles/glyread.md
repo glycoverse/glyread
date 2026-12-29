@@ -31,6 +31,8 @@ with these popular tools:
   [`read_gprodia()`](https://glycoverse.github.io/glyread/dev/reference/read_gprodia.md)
 - MSFragger-Glyco:
   [`read_msfragger()`](https://glycoverse.github.io/glyread/dev/reference/read_msfragger.md)
+- MetaMorpheus (O-Pair or N-glycopeptide search):
+  [`read_metamorpheus()`](https://glycoverse.github.io/glyread/dev/reference/read_metamorpheus.md)
 - pGlyco3 (built-in quantification):
   [`read_pglyco3()`](https://glycoverse.github.io/glyread/dev/reference/read_pglyco3.md)
 - pGlyco3 (quantification with GlyPep-Quant):
