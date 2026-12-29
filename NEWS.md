@@ -2,6 +2,7 @@
 
 * New `read_gpseeker()` imports ranked N-glycopeptide candidates from GPSeeker text reports and preserves isomer assignments. (#45)
 * New `read_grable()` imports monoisotopic peak intensities from GRable selection workbooks and excludes ambiguous assignments. (#47)
+* New `read_lacytools()` reads charge-specific glycopeptide intensities and optional target mappings from LaCyTools summaries. (#49)
 * New `read_glycandia()` reads MS1 or MS2 heights from GlycanDIA Finder combined composition tables. (#38)
 * New `read_protein_prospector()` imports glycopeptide matches and precursor intensities from Protein Prospector reports. (#41)
 * New `read_gpquest()` imports GPQuest 2 N- or O-glycopeptide detections or summed TMT reporter intensities. (#43)
