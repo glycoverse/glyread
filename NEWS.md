@@ -2,6 +2,7 @@
 
 * New `read_gprodia()` imports aligned GproDIA precursor intensities and glycoform assignments from TSV reports. (#37)
 * New `read_candy_crunch()` imports CandyCrunch single-run predictions and batch feature tables from CSV and XLSX files into a `GlycomicSE`. (#36)
+* New `read_metamorpheus()` imports N-glycopeptide and O-Pair identifications with site localization from MetaMorpheus PSM tables.
 * New `read_glyco_decipher_glypep_quant()` and `read_pglyco3_glypep_quant()` import site-specific glycan and glycopeptide abundances from GlyPep-Quant CSV files. (#35)
 * `read_glyco_decipher()` now keeps one row per reported feature in `site.csv`, so records with different modifications are kept intactly. (#34)
 * `read_pglyco3_pglycoquant()` now reads site-specific glycan abundances from `Quant.site.list`. (#33)
