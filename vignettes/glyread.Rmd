@@ -30,6 +30,7 @@ Getting started is straightforward. First, pick the function that matches your i
 - Glyco-Decipher: `read_glyco_decipher()`
 - Glyco-Decipher (quantification with GlyPep-Quant): `read_glyco_decipher_glypep_quant()`
 - GproDIA (aligned DIA reports): `read_gprodia()`
+- GPQuest 2 (identifications or TMT reporters): `read_gpquest()`
 - GlycanDIA Finder (combined composition table): `read_glycandia()`
 - MassyTools (targeted glycan areas): `read_massytools()`
 - GPSeeker (N-glycopeptide candidates): `read_gpseeker()`

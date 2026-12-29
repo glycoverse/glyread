@@ -3,6 +3,7 @@
 * New `read_gpseeker()` imports ranked N-glycopeptide candidates from GPSeeker text reports and preserves isomer assignments. (#45)
 * New `read_glycandia()` reads MS1 or MS2 heights from GlycanDIA Finder combined composition tables. (#38)
 * New `read_protein_prospector()` imports glycopeptide matches and precursor intensities from Protein Prospector reports. (#41)
+* New `read_gpquest()` imports GPQuest 2 N- or O-glycopeptide detections or summed TMT reporter intensities. (#43)
 * New `read_gprodia()` imports aligned GproDIA precursor intensities and glycoform assignments from TSV reports. (#37)
 * New `read_massytools()` imports absolute glycan areas with or without background subtraction from MassyTools summaries. (#42)
 * New `read_candy_crunch()` imports CandyCrunch single-run predictions and batch feature tables from CSV and XLSX files into a `GlycomicSE`. (#36)
