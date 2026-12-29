@@ -3,6 +3,10 @@
 ## glyread (development version)
 
 - New
+  [`read_gprodia()`](https://glycoverse.github.io/glyread/dev/reference/read_gprodia.md)
+  imports aligned GproDIA precursor intensities and glycoform
+  assignments from TSV reports. (#37)
+- New
   [`read_candy_crunch()`](https://glycoverse.github.io/glyread/dev/reference/read_candy_crunch.md)
   imports CandyCrunch single-run predictions and batch feature tables
   from CSV and XLSX files into a `GlycomicSE`. (#36)
