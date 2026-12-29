@@ -31,6 +31,7 @@ Getting started is straightforward. First, pick the function that matches your i
 - GproDIA (aligned DIA reports): `read_gprodia()`
 - GlycanDIA Finder (combined composition table): `read_glycandia()`
 - MassyTools (targeted glycan areas): `read_massytools()`
+- GPSeeker (N-glycopeptide candidates): `read_gpseeker()`
 - MSFragger-Glyco: `read_msfragger()`
 - MetaMorpheus (O-Pair or N-glycopeptide search): `read_metamorpheus()`
 - pGlyco3 (built-in quantification): `read_pglyco3()`
