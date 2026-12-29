@@ -31,15 +31,18 @@ Getting started is straightforward. First, pick the function that matches your i
 - Glyco-Decipher: `read_glyco_decipher()`
 - Glyco-Decipher (quantification with GlyPep-Quant): `read_glyco_decipher_glypep_quant()`
 - GproDIA (aligned DIA reports): `read_gprodia()`
+- GPQuest 2 (identifications or TMT reporters): `read_gpquest()`
 - GlycanDIA Finder (combined composition table): `read_glycandia()`
 - MassyTools (targeted glycan areas): `read_massytools()`
 - GPSeeker (N-glycopeptide candidates): `read_gpseeker()`
+- GRable (selection workbooks): `read_grable()`
 - MSFragger-Glyco: `read_msfragger()`
 - MetaMorpheus (O-Pair or N-glycopeptide search): `read_metamorpheus()`
 - pGlyco3 (built-in quantification): `read_pglyco3()`
 - pGlyco3 (quantification with GlyPep-Quant): `read_pglyco3_glypep_quant()`
 - pGlyco3 (quantification with pGlycoQuant): `read_pglyco3_pglycoquant()`
 - Protein Prospector (glycopeptide report): `read_protein_prospector()`
+- SimGlycan (ranked MS/MS assignments): `read_simglycan()`
 - StrucGP (no quantification): `read_strucgp()`
 
 Next, gather your two input files.
