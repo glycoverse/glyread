@@ -8,10 +8,10 @@
 #' Unmatched rows are skipped. A peak assigned to different peptides,
 #' modifications, peptide sites or compositions is excluded with a message.
 #' Shared protein assignments for the same modified peptide and glycan are
-#' counted once. All accessions and corresponding GRable site annotations
-#' are retained in `protein_group` and `site_annotations`. The first accession
-#' in sorted order is used for `protein`. A multi-site match retains its
-#' combined composition, with the individual site coordinates set to `NA`.
+#' counted once. For each feature, accessions and site annotations across
+#' peaks and samples are retained in `protein_group` and `site_annotations`.
+#' The first accession in sorted order is used for `protein`. A multi-site
+#' match retains its combined composition, with site coordinates set to `NA`.
 #' Intensities are summed across distinct peaks of the same feature.
 #'
 #' @param fp One or more paths or HTTP(S) URLs to GRable XLSX workbooks.
@@ -52,15 +52,8 @@ read_grable <- function(fp, sample_info = NULL, sample_name_converter = NULL) {
     selected$sample <- rep(samples[i], nrow(selected))
     selected
   }) |>
-    dplyr::bind_rows() |>
-    dplyr::group_by(dplyr::across(-c("peak", "intensity"))) |>
-    dplyr::summarise(value = sum(.data$intensity), .groups = "drop")
-  out <- .aligned_features(
-    dplyr::select(rows, -"sample", -"value"),
-    rows$sample,
-    rows$value,
-    samples
-  )
+    dplyr::bind_rows()
+  out <- .grable_features(rows, samples)
   vars <- out$var_info
   vars$glycan_composition <- .convert_pglyco3_comp(vars$glycan_composition)
   .new_glycoproteomic_se(
@@ -180,7 +173,7 @@ read_grable <- function(fp, sample_info = NULL, sample_name_converter = NULL) {
   )
   tibble::tibble(
     peak = data[[3]],
-    intensity = number(8),
+    signal = number(8),
     protein = data[[12]],
     peptide = peptide,
     modifications = data[[17]],
@@ -205,17 +198,13 @@ read_grable <- function(fp, sample_info = NULL, sample_name_converter = NULL) {
     )
     df <- df[!df$peak %in% ambiguous, ]
   }
-  df |>
-    dplyr::distinct() |>
-    dplyr::arrange(.data$protein, .data$site_annotations) |>
-    dplyr::group_by(dplyr::across(
-      -c("protein", "protein_site", "site_annotations")
-    )) |>
-    dplyr::summarise(
-      protein_group = paste(.data$protein, collapse = ";"),
-      site_annotations = paste(.data$site_annotations, collapse = ";"),
-      protein = dplyr::first(.data$protein),
-      protein_site = dplyr::first(.data$protein_site),
-      .groups = "drop"
-    )
+  df
+}
+
+.grable_features <- function(rows, samples) {
+  .aligned_peptide_peaks(
+    rows,
+    samples,
+    c("peptide", "modifications", "peptide_site", "glycan_composition")
+  )
 }

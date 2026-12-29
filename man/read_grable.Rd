@@ -33,10 +33,10 @@ three-residue search implies a count of zero.
 Unmatched rows are skipped. A peak assigned to different peptides,
 modifications, peptide sites or compositions is excluded with a message.
 Shared protein assignments for the same modified peptide and glycan are
-counted once. All accessions and corresponding GRable site annotations
-are retained in \code{protein_group} and \code{site_annotations}. The first accession
-in sorted order is used for \code{protein}. A multi-site match retains its
-combined composition, with the individual site coordinates set to \code{NA}.
+counted once. For each feature, accessions and site annotations across
+peaks and samples are retained in \code{protein_group} and \code{site_annotations}.
+The first accession in sorted order is used for \code{protein}. A multi-site
+match retains its combined composition, with site coordinates set to \code{NA}.
 Intensities are summed across distinct peaks of the same feature.
 }
 \examples{

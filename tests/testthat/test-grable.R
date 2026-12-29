@@ -47,3 +47,23 @@ test_that("GRable rejects unexpected columns, partial counts and invalid sites",
   a[[27]][2] <- NA_character_
   expect_error(.tidy_grable(a[-1, ], header), "Incomplete")
 })
+
+test_that("GRable aligns shared and unique assignments before combining annotations", {
+  src <- .read_grable_df(test_path("data", "grable-hl.xlsx"))
+  pair <- src[src$protein %in% c("P20138", "P20138-2"), ]
+  single <- pair[pair$protein == "P20138", ]
+  extra <- single
+  extra$peak <- "another peak"
+  rows <- dplyr::bind_rows(
+    dplyr::mutate(pair, sample = "a"),
+    dplyr::mutate(single, sample = "b"),
+    dplyr::mutate(extra, sample = "a")
+  )
+  out <- .grable_features(rows, c("a", "b"))
+  expect_equal(dim(out$expr_mat), c(1, 2))
+  expect_equal(unname(out$expr_mat[1, ]), c(2, 1) * 5220922)
+  expect_equal(out$var_info$protein_group, "P20138;P20138-2")
+  expect_equal(out$var_info$site_annotations, "113(NGS)/;113(NGS)/")
+  rows$signal[2] <- 1
+  expect_error(.grable_features(rows, c("a", "b")), "signals")
+})
