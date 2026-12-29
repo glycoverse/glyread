@@ -33,6 +33,8 @@ with these popular tools:
   [`read_glyco_decipher_glypep_quant()`](https://glycoverse.github.io/glyread/dev/reference/read_glyco_decipher_glypep_quant.md)
 - GproDIA (aligned DIA reports):
   [`read_gprodia()`](https://glycoverse.github.io/glyread/dev/reference/read_gprodia.md)
+- GPQuest 2 (identifications or TMT reporters):
+  [`read_gpquest()`](https://glycoverse.github.io/glyread/dev/reference/read_gpquest.md)
 - GlycanDIA Finder (combined composition table):
   [`read_glycandia()`](https://glycoverse.github.io/glyread/dev/reference/read_glycandia.md)
 - MassyTools (targeted glycan areas):

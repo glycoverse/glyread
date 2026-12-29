@@ -23,6 +23,8 @@
   : Read GlycoNote MS2 identification workbooks
 - [`read_glyhunter()`](https://glycoverse.github.io/glyread/dev/reference/read_glyhunter.md)
   : Read GlyHunter result
+- [`read_gpquest()`](https://glycoverse.github.io/glyread/dev/reference/read_gpquest.md)
+  : Read GPQuest 2 glycopeptide results
 - [`read_gprodia()`](https://glycoverse.github.io/glyread/dev/reference/read_gprodia.md)
   : Read an aligned GproDIA report
 - [`read_gpseeker()`](https://glycoverse.github.io/glyread/dev/reference/read_gpseeker.md)

@@ -15,6 +15,10 @@
   imports glycopeptide matches and precursor intensities from Protein
   Prospector reports. (#41)
 - New
+  [`read_gpquest()`](https://glycoverse.github.io/glyread/dev/reference/read_gpquest.md)
+  imports GPQuest 2 N- or O-glycopeptide detections or summed TMT
+  reporter intensities. (#43)
+- New
   [`read_gprodia()`](https://glycoverse.github.io/glyread/dev/reference/read_gprodia.md)
   imports aligned GproDIA precursor intensities and glycoform
   assignments from TSV reports. (#37)
