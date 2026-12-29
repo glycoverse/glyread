@@ -49,6 +49,8 @@ with these popular tools:
   [`read_lacytools()`](https://glycoverse.github.io/glyread/dev/reference/read_lacytools.md)
 - MSFragger-Glyco:
   [`read_msfragger()`](https://glycoverse.github.io/glyread/dev/reference/read_msfragger.md)
+- MultiGlycan-ESI (merged LC peaks):
+  [`read_multiglycan()`](https://glycoverse.github.io/glyread/dev/reference/read_multiglycan.md)
 - MetaMorpheus (O-Pair or N-glycopeptide search):
   [`read_metamorpheus()`](https://glycoverse.github.io/glyread/dev/reference/read_metamorpheus.md)
 - pGlyco3 (built-in quantification):

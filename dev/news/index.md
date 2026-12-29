@@ -35,6 +35,10 @@
   imports absolute glycan areas with or without background subtraction
   from MassyTools summaries. (#42)
 - New
+  [`read_multiglycan()`](https://glycoverse.github.io/glyread/dev/reference/read_multiglycan.md)
+  imports LC peak areas or intensities from label-free MultiGlycan-ESI
+  reports. (#50)
+- New
   [`read_candy_crunch()`](https://glycoverse.github.io/glyread/dev/reference/read_candy_crunch.md)
   imports CandyCrunch single-run predictions and batch feature tables
   from CSV and XLSX files into a `GlycomicSE`. (#36)
