@@ -39,5 +39,7 @@
   : Read pGlyco3-pGlycoQuant result
 - [`read_protein_prospector()`](https://glycoverse.github.io/glyread/dev/reference/read_protein_prospector.md)
   : Read Protein Prospector glycopeptide search results
+- [`read_simglycan()`](https://glycoverse.github.io/glyread/dev/reference/read_simglycan.md)
+  : Read SimGlycan ranked MS/MS glycan assignments
 - [`read_strucgp()`](https://glycoverse.github.io/glyread/dev/reference/read_strucgp.md)
   : Read the result from StrucGP

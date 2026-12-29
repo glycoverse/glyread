@@ -27,6 +27,9 @@
   imports CandyCrunch single-run predictions and batch feature tables
   from CSV and XLSX files into a `GlycomicSE`. (#36)
 - New
+  [`read_simglycan()`](https://glycoverse.github.io/glyread/dev/reference/read_simglycan.md)
+  imports ranked glycan detections from SimGlycan MS/MS reports. (#44)
+- New
   [`read_metamorpheus()`](https://glycoverse.github.io/glyread/dev/reference/read_metamorpheus.md)
   imports N-glycopeptide and O-Pair identifications with site
   localization from MetaMorpheus PSM tables. (#39)
