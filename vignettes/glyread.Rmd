@@ -44,7 +44,7 @@ Getting started is straightforward. First, pick the function that matches your i
 - pGlyco3 (quantification with GlyPep-Quant): `read_pglyco3_glypep_quant()`
 - pGlyco3 (quantification with pGlycoQuant): `read_pglyco3_pglycoquant()`
 - Protein Prospector (glycopeptide report): `read_protein_prospector()`
-- SimGlycan (ranked MS/MS assignments): `read_simglycan()`
+- SimGlycan (4.5 ranked MS/MS reports or 5.60 unranked XLS workbooks): `read_simglycan()`
 - StrucGP (no quantification): `read_strucgp()`
 
 Next, gather your two input files.
