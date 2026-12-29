@@ -41,6 +41,8 @@ with these popular tools:
   [`read_massytools()`](https://glycoverse.github.io/glyread/dev/reference/read_massytools.md)
 - GPSeeker (N-glycopeptide candidates):
   [`read_gpseeker()`](https://glycoverse.github.io/glyread/dev/reference/read_gpseeker.md)
+- GRable (selection workbooks):
+  [`read_grable()`](https://glycoverse.github.io/glyread/dev/reference/read_grable.md)
 - MSFragger-Glyco:
   [`read_msfragger()`](https://glycoverse.github.io/glyread/dev/reference/read_msfragger.md)
 - MetaMorpheus (O-Pair or N-glycopeptide search):

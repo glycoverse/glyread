@@ -7,6 +7,10 @@
   imports ranked N-glycopeptide candidates from GPSeeker text reports
   and preserves isomer assignments. (#45)
 - New
+  [`read_grable()`](https://glycoverse.github.io/glyread/dev/reference/read_grable.md)
+  imports monoisotopic peak intensities from GRable selection workbooks
+  and excludes ambiguous assignments. (#47)
+- New
   [`read_glycandia()`](https://glycoverse.github.io/glyread/dev/reference/read_glycandia.md)
   reads MS1 or MS2 heights from GlycanDIA Finder combined composition
   tables. (#38)
