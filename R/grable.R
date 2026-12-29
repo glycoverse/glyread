@@ -10,6 +10,8 @@
 #' Shared protein assignments for the same modified peptide and glycan are
 #' counted once. For each feature, accessions and site annotations across
 #' peaks and samples are retained in `protein_group` and `site_annotations`.
+#' Peaks are aligned through shared accession and site annotations, including
+#' through a peak with multiple mappings. Disjoint mappings stay separate.
 #' The first accession in sorted order is used for `protein`. A multi-site
 #' match retains its combined composition, with site coordinates set to `NA`.
 #' Intensities are summed across distinct peaks of the same feature.

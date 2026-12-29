@@ -9,7 +9,9 @@
 #' and chromatograms used as mass shifts of other peaks are excluded.
 #' For glycopeptide runs, each `group_id` contributes at most once. Shared
 #' protein mappings across samples and peaks are combined in
-#' `protein_group` and `protein_sites`.
+#' `protein_group` and `protein_sites`. Peaks for the same modified
+#' glycopeptide are linked when they share a protein and site, including
+#' through a peak with multiple mappings. Disjoint mappings stay separate.
 #' The first accession and its site are used for `protein` and `protein_site`.
 #' Groups with conflicting passing glycopeptide assignments are omitted.
 #' A zero without a chromatographic start time denotes an identification

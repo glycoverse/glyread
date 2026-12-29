@@ -51,7 +51,7 @@ test_that("GRable rejects unexpected columns, partial counts and invalid sites",
 test_that("GRable aligns shared and unique assignments before combining annotations", {
   src <- .read_grable_df(test_path("data", "grable-hl.xlsx"))
   pair <- src[src$protein %in% c("P20138", "P20138-2"), ]
-  single <- pair[pair$protein == "P20138", ]
+  single <- pair[pair$protein == "P20138-2", ]
   extra <- single
   extra$peak <- "another peak"
   rows <- dplyr::bind_rows(
