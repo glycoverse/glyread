@@ -29,6 +29,8 @@ with these popular tools:
   [`read_glyco_decipher_glypep_quant()`](https://glycoverse.github.io/glyread/dev/reference/read_glyco_decipher_glypep_quant.md)
 - GproDIA (aligned DIA reports):
   [`read_gprodia()`](https://glycoverse.github.io/glyread/dev/reference/read_gprodia.md)
+- GlycanDIA Finder (combined composition table):
+  [`read_glycandia()`](https://glycoverse.github.io/glyread/dev/reference/read_glycandia.md)
 - MSFragger-Glyco:
   [`read_msfragger()`](https://glycoverse.github.io/glyread/dev/reference/read_msfragger.md)
 - MetaMorpheus (O-Pair or N-glycopeptide search):

@@ -10,6 +10,8 @@
   : Read CandyCrunch glycomics results
 - [`read_glycan_finder()`](https://glycoverse.github.io/glyread/dev/reference/read_glycan_finder.md)
   : Read GlycanFinder result
+- [`read_glycandia()`](https://glycoverse.github.io/glyread/dev/reference/read_glycandia.md)
+  : Read a GlycanDIA Finder combined composition table
 - [`read_glyco_decipher()`](https://glycoverse.github.io/glyread/dev/reference/read_glyco_decipher.md)
   : Read glyco-decipher output
 - [`read_glyco_decipher_glypep_quant()`](https://glycoverse.github.io/glyread/dev/reference/read_glyco_decipher_glypep_quant.md)

@@ -3,6 +3,10 @@
 ## glyread (development version)
 
 - New
+  [`read_glycandia()`](https://glycoverse.github.io/glyread/dev/reference/read_glycandia.md)
+  reads MS1 or MS2 heights from GlycanDIA Finder combined composition
+  tables. (#38)
+- New
   [`read_gprodia()`](https://glycoverse.github.io/glyread/dev/reference/read_gprodia.md)
   imports aligned GproDIA precursor intensities and glycoform
   assignments from TSV reports. (#37)
