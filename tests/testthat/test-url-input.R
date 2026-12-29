@@ -38,6 +38,12 @@ test_that("HTTP results and sample information match their local files", {
     read_strucgp(file.path(root, workbook), parse_structure = FALSE)
   )
 
+  simglycan <- "simglycan-560-2c.xls"
+  expect_equal(
+    read_simglycan(paste0(url(simglycan), "?source=a/b")),
+    read_simglycan(file.path(root, simglycan))
+  )
+
   for (file in c("candy-crunch.csv", "candy-crunch.xlsx")) {
     expect_equal(
       read_candy_crunch(

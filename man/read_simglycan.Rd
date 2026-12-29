@@ -2,7 +2,7 @@
 % Please edit documentation in R/simglycan.R
 \name{read_simglycan}
 \alias{read_simglycan}
-\title{Read SimGlycan ranked MS/MS glycan assignments}
+\title{Read SimGlycan MS/MS glycan assignments}
 \usage{
 read_simglycan(
   fp,
@@ -13,15 +13,17 @@ read_simglycan(
 )
 }
 \arguments{
-\item{fp}{One or more local paths or HTTP(S) URLs to the tab-delimited
-CSV, TSV or TXT reports.}
+\item{fp}{One or more local paths or HTTP(S) URLs. Supply either
+tab-delimited SimGlycan 4.5 reports (CSV, TSV or TXT) or SimGlycan
+5.60 workbooks (XLS) in each call.}
 
 \item{sample_info}{Local path or HTTP(S) URL of the sample information CSV,
 or a sample information data.frame/tibble.}
 
-\item{glycan_type}{Glycan class. Inferred as \code{"N"} for N-glycan reports
-or \code{"O-GalNAc"} for O-glycan reports by default. Supply a single class
-of glycans per import.}
+\item{glycan_type}{Glycan class. For 4.5, inferred as \code{"N"} or
+\code{"O-GalNAc"} from a single class of assignments. The XLS export
+omits the class and defaults to \code{"others"}. Supply a known class
+such as \code{"N"} if it applies to the entire experiment.}
 
 \item{sample_name_converter}{A function to convert sample names from file paths.
 The function should take a character vector of old sample names
@@ -29,22 +31,34 @@ and return new sample names.
 Note that sample names in \code{sample_info} should match the new names.
 If NULL, original names are kept.}
 
-\item{max_rank}{Include matches with a glycan rank at or below this
-value, including ties. Defaults to 1.}
+\item{max_rank}{For 4.5, include ranks up to this value, including
+ties. Defaults to 1. Omit this argument for unranked XLS reports.}
 }
 \value{
-A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}} with a binary assay, the original
-\code{glycan_id} and \code{glycan_sequence} and a parsed \code{glycan_composition}.
+A \code{\link[glyexp:GlycomicSE]{glyexp::GlycomicSE()}} with a binary assay, \code{glycan_id},
+raw \code{composition} and parsed \code{glycan_composition}. XLS reports supply
+the underivatized \code{molecular_formula} and leave \code{glycan_sequence}
+missing. A terminal Asn, Ser, Ser/Thr, Cer or PP-Dol attachment is
+recorded in \code{aglycone} and excluded from the glycan counts. If a
+component cannot be represented, the XLS detection and raw composition
+are retained with a warning and the entire parsed composition is missing.
 }
 \description{
-Read tab-separated SimGlycan 4.5 reports with a grouped header and
-\verb{File Name@Scan No} column. Each source file is a sample. The assay
-records detection once per glycan ID, composition and sequence in a run.
-Tied candidates remain separate. A precursor's intensity may be shared
-across candidates or absent, so this reader uses binary detections.
+Each acquisition in \verb{File Name@Scan No} is a sample. The binary assay
+counts a candidate once per acquisition, even across repeated scans.
+Distinct glycan IDs with the same composition remain separate.
+}
+\details{
+SimGlycan 4.5 reports include ranks and sequences. The unranked 5.60
+XLS export (as in \href{https://www.ebi.ac.uk/pride/archive/projects/PXD012459}{PXD012459})
+has one sheet with headers on the second row. All reported matches
+are included. Scans marked as having no results add no detections.
 }
 \examples{
 if (file.exists("GGpReport4.5.csv")) {
   read_simglycan("GGpReport4.5.csv")
+}
+if (file.exists("LCMglycan1A.xls")) {
+  read_simglycan("LCMglycan1A.xls")
 }
 }

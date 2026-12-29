@@ -1,5 +1,6 @@
 # glyread (development version)
 
+* `read_simglycan()` now imports unranked glycan detections from SimGlycan 5.60 XLS workbooks. (#51)
 * New `read_gpseeker()` imports ranked N-glycopeptide candidates from GPSeeker text reports and preserves isomer assignments. (#45)
 * New `read_grable()` imports monoisotopic peak intensities from GRable selection workbooks and excludes ambiguous assignments. (#47)
 * New `read_lacytools()` reads charge-specific glycopeptide intensities and optional target mappings from LaCyTools summaries. (#49)
