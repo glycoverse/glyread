@@ -1,29 +1,36 @@
-# glyread (development version)
+# glyread 0.13.0
 
-* `read_simglycan()` now imports unranked glycan detections from SimGlycan 5.60 XLS workbooks. (#51)
-* New `read_gpseeker()` imports ranked N-glycopeptide candidates from GPSeeker text reports and preserves isomer assignments. (#45)
-* New `read_grable()` imports monoisotopic peak intensities from GRable selection workbooks and excludes ambiguous assignments. (#47)
-* New `read_lacytools()` reads charge-specific glycopeptide intensities and optional target mappings from LaCyTools summaries. (#49)
-* New `read_glycandia()` reads MS1 or MS2 heights from GlycanDIA Finder combined composition tables. (#38)
-* New `read_protein_prospector()` imports glycopeptide matches and precursor intensities from Protein Prospector reports. (#41)
-* New `read_gpquest()` imports GPQuest 2 N- or O-glycopeptide detections or summed TMT reporter intensities. (#43)
-* New `read_gprodia()` imports aligned GproDIA precursor intensities and glycoform assignments from TSV reports. (#37)
-* New `read_massytools()` imports absolute glycan areas with or without background subtraction from MassyTools summaries. (#42)
-* New `read_multiglycan()` imports LC peak areas or intensities from label-free MultiGlycan-ESI reports. (#50)
+## New readers
+
 * New `read_candy_crunch()` imports CandyCrunch single-run predictions and batch feature tables from CSV and XLSX files into a `GlycomicSE`. (#36)
-* New `read_simglycan()` imports ranked glycan detections from SimGlycan MS/MS reports. (#44)
-* New `read_metamorpheus()` imports N-glycopeptide and O-Pair identifications with site localization from MetaMorpheus PSM tables. (#39)
+* New `read_glycandia()` reads MS1 or MS2 heights from GlycanDIA Finder combined composition tables. (#38)
 * New `read_glyco_decipher_glypep_quant()` and `read_pglyco3_glypep_quant()` import site-specific glycan and glycopeptide abundances from GlyPep-Quant CSV files. (#35)
 * New `read_glycogenius()` imports peak or composition abundance CSVs and composition AUCs from GlycoGenius workbooks. (#40)
 * New `read_glyconote()` imports total MS/MS intensities from GlycoNote identification workbooks. (#46)
 * New `read_glycresoft()` imports glycan chromatograms and N-glycopeptide signals from GlycReSoft CSV exports. (#48)
-* `read_glyco_decipher()` now keeps one row per reported feature in `site.csv`, so records with different modifications are kept intactly. (#34)
-* `read_pglyco3_pglycoquant()` now reads site-specific glycan abundances from `Quant.site.list`. (#33)
-* `read_byonic_byologic()` and `read_byonic_pglycoquant()` now exclude identifications whose protein field contains `>Reverse` before calculating abundances. (#32)
-* `read_byonic_pglycoquant()` now reads `Quant.site.list`, the recommended input for site-specific glycan abundances. `Quant.spectra.list` remains available for peptide-level analysis. (#31)
-* `read_byonic_pglycoquant()` now matches glycans to peptide modifications by monoisotopic mass on any residue and retains unresolved assignments with a summary warning. (#30)
-* `read_byonic_pglycoquant()` now calculates protein sites from the peptide start and the position of the modified residue within the peptide. (#30)
+* New `read_gpquest()` imports GPQuest 2 N- or O-glycopeptide detections or summed TMT reporter intensities. (#43)
+* New `read_gprodia()` imports aligned GproDIA precursor intensities and glycoform assignments from TSV reports. (#37)
+* New `read_gpseeker()` imports ranked N-glycopeptide candidates from GPSeeker text reports and preserves isomer assignments. (#45)
+* New `read_grable()` imports monoisotopic peak intensities from GRable selection workbooks and excludes ambiguous assignments. (#47)
+* New `read_lacytools()` reads charge-specific glycopeptide intensities and optional target mappings from LaCyTools summaries. (#49)
+* New `read_massytools()` imports absolute glycan areas with or without background subtraction from MassyTools summaries. (#42)
+* New `read_metamorpheus()` imports N-glycopeptide and O-Pair identifications with site localization from MetaMorpheus PSM tables. (#39)
+* New `read_multiglycan()` imports LC peak areas or intensities from label-free MultiGlycan-ESI reports. (#50)
+* New `read_protein_prospector()` imports glycopeptide matches and precursor intensities from Protein Prospector reports. (#41)
+* New `read_simglycan()` imports ranked glycan detections from SimGlycan MS/MS reports and unranked detections from SimGlycan 5.60 XLS workbooks. (#44, #51)
+
+## New features
+
 * `read_*()` now accepts HTTP(S) URLs for result files and sample information CSVs, including GitHub file links. (#24)
+* `read_byonic_pglycoquant()` now reads `Quant.site.list`, the recommended input for site-specific glycan abundances. `Quant.spectra.list` remains available for peptide-level analysis. (#31)
+* `read_pglyco3_pglycoquant()` now reads site-specific glycan abundances from `Quant.site.list`. (#33)
+
+## Minor improvements and bug fixes
+
+* `read_byonic_byologic()` and `read_byonic_pglycoquant()` now exclude identifications whose protein field contains `>Reverse` before calculating abundances. (#32)
+* `read_byonic_pglycoquant()` now calculates protein sites from the peptide start and the position of the modified residue within the peptide. (#30)
+* `read_byonic_pglycoquant()` now matches glycans to peptide modifications by monoisotopic mass on any residue and retains unresolved assignments with a summary warning. (#30)
+* `read_glyco_decipher()` now keeps one row per reported feature in `site.csv`, so records with different modifications remain separate. (#34)
 
 # glyread 0.12.5
 
