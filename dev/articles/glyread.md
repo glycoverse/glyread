@@ -61,7 +61,7 @@ with these popular tools:
   [`read_pglyco3_pglycoquant()`](https://glycoverse.github.io/glyread/dev/reference/read_pglyco3_pglycoquant.md)
 - Protein Prospector (glycopeptide report):
   [`read_protein_prospector()`](https://glycoverse.github.io/glyread/dev/reference/read_protein_prospector.md)
-- SimGlycan (ranked MS/MS assignments):
+- SimGlycan (4.5 ranked MS/MS reports or 5.60 unranked XLS workbooks):
   [`read_simglycan()`](https://glycoverse.github.io/glyread/dev/reference/read_simglycan.md)
 - StrucGP (no quantification):
   [`read_strucgp()`](https://glycoverse.github.io/glyread/dev/reference/read_strucgp.md)

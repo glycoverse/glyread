@@ -2,6 +2,9 @@
 
 ## glyread (development version)
 
+- [`read_simglycan()`](https://glycoverse.github.io/glyread/dev/reference/read_simglycan.md)
+  now imports unranked glycan detections from SimGlycan 5.60 XLS
+  workbooks. (#51)
 - New
   [`read_gpseeker()`](https://glycoverse.github.io/glyread/dev/reference/read_gpseeker.md)
   imports ranked N-glycopeptide candidates from GPSeeker text reports

@@ -107,7 +107,7 @@ se <- read_glyco_decipher_glypep_quant(fp)
 #> ℹ Package `org.Hs.eg.db` not installed. Skipping gene symbol conversion.
 #> ℹ Reading data
 
-#> ✔ Reading data [79ms]
+#> ✔ Reading data [97ms]
 #> 
 writeLines(c("Peptide,Glycan,Protein,HeLa_01",
              "AAFHNAVAVVIYNNK,Hex(8)HexNAc(2),Q86XS8,831800"), fp)
@@ -119,7 +119,7 @@ se <- read_pglyco3_glypep_quant(fp)
 #> ℹ Package `org.Hs.eg.db` not installed. Skipping gene symbol conversion.
 #> ℹ Reading data
 
-#> ✔ Reading data [59ms]
+#> ✔ Reading data [66ms]
 #> 
 unlink(fp)
 ```
