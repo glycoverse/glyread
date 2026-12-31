@@ -1,5 +1,106 @@
 # Changelog
 
+## glyread 0.13.0
+
+### New readers
+
+- New
+  [`read_candy_crunch()`](https://glycoverse.github.io/glyread/reference/read_candy_crunch.md)
+  imports CandyCrunch single-run predictions and batch feature tables
+  from CSV and XLSX files into a `GlycomicSE`. (#36)
+- New
+  [`read_glycandia()`](https://glycoverse.github.io/glyread/reference/read_glycandia.md)
+  reads MS1 or MS2 heights from GlycanDIA Finder combined composition
+  tables. (#38)
+- New
+  [`read_glyco_decipher_glypep_quant()`](https://glycoverse.github.io/glyread/reference/read_glyco_decipher_glypep_quant.md)
+  and
+  [`read_pglyco3_glypep_quant()`](https://glycoverse.github.io/glyread/reference/read_glyco_decipher_glypep_quant.md)
+  import site-specific glycan and glycopeptide abundances from
+  GlyPep-Quant CSV files. (#35)
+- New
+  [`read_glycogenius()`](https://glycoverse.github.io/glyread/reference/read_glycogenius.md)
+  imports peak or composition abundance CSVs and composition AUCs from
+  GlycoGenius workbooks. (#40)
+- New
+  [`read_glyconote()`](https://glycoverse.github.io/glyread/reference/read_glyconote.md)
+  imports total MS/MS intensities from GlycoNote identification
+  workbooks. (#46)
+- New
+  [`read_glycresoft()`](https://glycoverse.github.io/glyread/reference/read_glycresoft.md)
+  imports glycan chromatograms and N-glycopeptide signals from
+  GlycReSoft CSV exports. (#48)
+- New
+  [`read_gpquest()`](https://glycoverse.github.io/glyread/reference/read_gpquest.md)
+  imports GPQuest 2 N- or O-glycopeptide detections or summed TMT
+  reporter intensities. (#43)
+- New
+  [`read_gprodia()`](https://glycoverse.github.io/glyread/reference/read_gprodia.md)
+  imports aligned GproDIA precursor intensities and glycoform
+  assignments from TSV reports. (#37)
+- New
+  [`read_gpseeker()`](https://glycoverse.github.io/glyread/reference/read_gpseeker.md)
+  imports ranked N-glycopeptide candidates from GPSeeker text reports
+  and preserves isomer assignments. (#45)
+- New
+  [`read_grable()`](https://glycoverse.github.io/glyread/reference/read_grable.md)
+  imports monoisotopic peak intensities from GRable selection workbooks
+  and excludes ambiguous assignments. (#47)
+- New
+  [`read_lacytools()`](https://glycoverse.github.io/glyread/reference/read_lacytools.md)
+  reads charge-specific glycopeptide intensities and optional target
+  mappings from LaCyTools summaries. (#49)
+- New
+  [`read_massytools()`](https://glycoverse.github.io/glyread/reference/read_massytools.md)
+  imports absolute glycan areas with or without background subtraction
+  from MassyTools summaries. (#42)
+- New
+  [`read_metamorpheus()`](https://glycoverse.github.io/glyread/reference/read_metamorpheus.md)
+  imports N-glycopeptide and O-Pair identifications with site
+  localization from MetaMorpheus PSM tables. (#39)
+- New
+  [`read_multiglycan()`](https://glycoverse.github.io/glyread/reference/read_multiglycan.md)
+  imports LC peak areas or intensities from label-free MultiGlycan-ESI
+  reports. (#50)
+- New
+  [`read_protein_prospector()`](https://glycoverse.github.io/glyread/reference/read_protein_prospector.md)
+  imports glycopeptide matches and precursor intensities from Protein
+  Prospector reports. (#41)
+- New
+  [`read_simglycan()`](https://glycoverse.github.io/glyread/reference/read_simglycan.md)
+  imports ranked glycan detections from SimGlycan MS/MS reports and
+  unranked detections from SimGlycan 5.60 XLS workbooks. (#44, \#51)
+
+### New features
+
+- `read_*()` now accepts HTTP(S) URLs for result files and sample
+  information CSVs, including GitHub file links. (#24)
+- [`read_byonic_pglycoquant()`](https://glycoverse.github.io/glyread/reference/read_byonic_pglycoquant.md)
+  now reads `Quant.site.list`, the recommended input for site-specific
+  glycan abundances. `Quant.spectra.list` remains available for
+  peptide-level analysis. (#31)
+- [`read_pglyco3_pglycoquant()`](https://glycoverse.github.io/glyread/reference/read_pglyco3_pglycoquant.md)
+  now reads site-specific glycan abundances from `Quant.site.list`.
+  (#33)
+
+### Minor improvements and bug fixes
+
+- [`read_byonic_byologic()`](https://glycoverse.github.io/glyread/reference/read_byonic_byologic.md)
+  and
+  [`read_byonic_pglycoquant()`](https://glycoverse.github.io/glyread/reference/read_byonic_pglycoquant.md)
+  now exclude identifications whose protein field contains `>Reverse`
+  before calculating abundances. (#32)
+- [`read_byonic_pglycoquant()`](https://glycoverse.github.io/glyread/reference/read_byonic_pglycoquant.md)
+  now calculates protein sites from the peptide start and the position
+  of the modified residue within the peptide. (#30)
+- [`read_byonic_pglycoquant()`](https://glycoverse.github.io/glyread/reference/read_byonic_pglycoquant.md)
+  now matches glycans to peptide modifications by monoisotopic mass on
+  any residue and retains unresolved assignments with a summary warning.
+  (#30)
+- [`read_glyco_decipher()`](https://glycoverse.github.io/glyread/reference/read_glyco_decipher.md)
+  now keeps one row per reported feature in `site.csv`, so records with
+  different modifications remain separate. (#34)
+
 ## glyread 0.12.5
 
 ### Minor improvements and bug fixes
@@ -50,10 +151,9 @@
   [`glyexp::GlycomicSE`](https://glycoverse.github.io/glyexp/reference/GlycomicSE.html)
   or
   [`glyexp::GlycoproteomicSE`](https://glycoverse.github.io/glyexp/reference/GlycoproteomicSE.html)
-  objects; code using legacy
-  [`glyexp::experiment()`](https://glycoverse.github.io/glyexp/reference/experiment.html)
-  fields must migrate to `SummarizedExperiment` assays, `rowData`,
-  `colData`, and metadata. (#14)
+  objects; code using legacy `glyexp::experiment()` fields must migrate
+  to `SummarizedExperiment` assays, `rowData`, `colData`, and metadata.
+  (#14)
 
 ## glyread 0.11.0
 

@@ -4,7 +4,8 @@ If you used Byonic for intact glycopeptide identification, and used
 Byologic for quantification, this is the function for you. It reads in a
 result file and returns a
 [`glyexp::GlycoproteomicSE()`](https://glycoverse.github.io/glyexp/reference/GlycoproteomicSE.html)
-object. Currently only label-free quantification is supported.
+object. Currently only label-free quantification is supported. Rows
+whose protein field contains the literal marker `>Reverse` are excluded.
 
 ## Usage
 
@@ -24,11 +25,11 @@ read_byonic_byologic(
 
 - fp:
 
-  File path of the pGlycoQuant result file.
+  Local path or HTTP(S) URL of the result file.
 
 - sample_info:
 
-  File path of the sample information file (csv), or a sample
+  Local path or HTTP(S) URL of the sample information CSV, or a sample
   information data.frame/tibble.
 
 - quant_method:

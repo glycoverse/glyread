@@ -19,16 +19,50 @@ with these popular tools:
   [`read_byonic_byologic()`](https://glycoverse.github.io/glyread/reference/read_byonic_byologic.md)
 - Byonic (quantification with pGlycoQuant):
   [`read_byonic_pglycoquant()`](https://glycoverse.github.io/glyread/reference/read_byonic_pglycoquant.md)
+- CandyCrunch (single-run or batch glycomics results):
+  [`read_candy_crunch()`](https://glycoverse.github.io/glyread/reference/read_candy_crunch.md)
+- GlycoGenius (abundance CSV or composition workbook):
+  [`read_glycogenius()`](https://glycoverse.github.io/glyread/reference/read_glycogenius.md)
+- GlycoNote (MS2 Library sheet):
+  [`read_glyconote()`](https://glycoverse.github.io/glyread/reference/read_glyconote.md)
+- GlycReSoft (glycan and N-glycopeptide chromatograms):
+  [`read_glycresoft()`](https://glycoverse.github.io/glyread/reference/read_glycresoft.md)
 - Peaks GlycanFinder:
   [`read_glycan_finder()`](https://glycoverse.github.io/glyread/reference/read_glycan_finder.md)
 - Glyco-Decipher:
   [`read_glyco_decipher()`](https://glycoverse.github.io/glyread/reference/read_glyco_decipher.md)
+- Glyco-Decipher (quantification with GlyPep-Quant):
+  [`read_glyco_decipher_glypep_quant()`](https://glycoverse.github.io/glyread/reference/read_glyco_decipher_glypep_quant.md)
+- GproDIA (aligned DIA reports):
+  [`read_gprodia()`](https://glycoverse.github.io/glyread/reference/read_gprodia.md)
+- GPQuest 2 (identifications or TMT reporters):
+  [`read_gpquest()`](https://glycoverse.github.io/glyread/reference/read_gpquest.md)
+- GlycanDIA Finder (combined composition table):
+  [`read_glycandia()`](https://glycoverse.github.io/glyread/reference/read_glycandia.md)
+- MassyTools (targeted glycan areas):
+  [`read_massytools()`](https://glycoverse.github.io/glyread/reference/read_massytools.md)
+- GPSeeker (N-glycopeptide candidates):
+  [`read_gpseeker()`](https://glycoverse.github.io/glyread/reference/read_gpseeker.md)
+- GRable (selection workbooks):
+  [`read_grable()`](https://glycoverse.github.io/glyread/reference/read_grable.md)
+- LaCyTools (targeted glycopeptide intensities):
+  [`read_lacytools()`](https://glycoverse.github.io/glyread/reference/read_lacytools.md)
 - MSFragger-Glyco:
   [`read_msfragger()`](https://glycoverse.github.io/glyread/reference/read_msfragger.md)
+- MultiGlycan-ESI (merged LC peaks):
+  [`read_multiglycan()`](https://glycoverse.github.io/glyread/reference/read_multiglycan.md)
+- MetaMorpheus (O-Pair or N-glycopeptide search):
+  [`read_metamorpheus()`](https://glycoverse.github.io/glyread/reference/read_metamorpheus.md)
 - pGlyco3 (built-in quantification):
   [`read_pglyco3()`](https://glycoverse.github.io/glyread/reference/read_pglyco3.md)
+- pGlyco3 (quantification with GlyPep-Quant):
+  [`read_pglyco3_glypep_quant()`](https://glycoverse.github.io/glyread/reference/read_glyco_decipher_glypep_quant.md)
 - pGlyco3 (quantification with pGlycoQuant):
   [`read_pglyco3_pglycoquant()`](https://glycoverse.github.io/glyread/reference/read_pglyco3_pglycoquant.md)
+- Protein Prospector (glycopeptide report):
+  [`read_protein_prospector()`](https://glycoverse.github.io/glyread/reference/read_protein_prospector.md)
+- SimGlycan (4.5 ranked MS/MS reports or 5.60 unranked XLS workbooks):
+  [`read_simglycan()`](https://glycoverse.github.io/glyread/reference/read_simglycan.md)
 - StrucGP (no quantification):
   [`read_strucgp()`](https://glycoverse.github.io/glyread/reference/read_strucgp.md)
 
